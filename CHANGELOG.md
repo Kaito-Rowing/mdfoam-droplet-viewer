@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added `mdfoam-droplet-viewer --demo` to open the browser with two pre-analyzed synthetic cases in a temporary session.
+
 ## 0.1.0
 
 Initial public edition with a fresh history.

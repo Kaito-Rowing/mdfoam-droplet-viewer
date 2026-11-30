@@ -132,6 +132,13 @@ class Analyzer:
             self.job.stop_flag.set()
             self.job.log("stop requested: finishing running tasks, cancelling pending ones", "warn")
 
+    def wait(self) -> None:
+        """Wait until the current analysis and its workers have exited."""
+        thread = self._thread
+        if thread is not None:
+            while thread.is_alive():
+                thread.join(timeout=0.1)
+
     # ------------------------------------------------------------------ worker
     def _run(self, cases: list[CaseData], s: Settings, pre_step) -> None:
         job = self.job

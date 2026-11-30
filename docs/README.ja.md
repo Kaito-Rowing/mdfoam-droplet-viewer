@@ -27,13 +27,12 @@ Python 3.10以上を用意し、リポジトリを取得してください。Win
 
 ```sh
 python -m pip install ".[mcp]"
-mdfoam-droplet-viewer
-python -m mdfoam_droplet_viewer.demo demo-data
+mdfoam-droplet-viewer --demo
 ```
 
-ブラウザで `http://127.0.0.1:8765` を開き、`demo-data` の絶対パスを入力して **Scan** を押します。**All settings (JSON, SI)** に生成された `settings.json` を貼り、**Apply JSON** → **Analyze** と進めます。右上の **日本語** で主要な画面項目を日本語にできます。
+Windowsでは `run.bat --demo` でも試せます。架空の液滴2件を解析し、比較グラフを表示したブラウザ画面が開きます。ケースを選ぶと、時系列や断面を確認できます。右上の **日本語** で主要な画面項目を日本語にできます。
 
-サンプルは架空の物質・合成データです。実研究の結果・論文図・接続先は含みません。
+デモ中のデータと保存結果は終了時に削除されます。自分のデータを解析して結果を保存する場合は、`--demo` を付けずに起動してください。
 
 ## 自分のデータを解析する
 
@@ -70,6 +69,7 @@ python -m mdfoam_droplet_viewer.demo demo-data
 
 ```sh
 mdfoam-droplet schema
+python -m mdfoam_droplet_viewer.demo demo-data
 mdfoam-droplet analyze demo-data --settings demo-data/settings.json --save demo
 python examples/ai_workflow.py workflow-output
 ```

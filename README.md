@@ -100,14 +100,10 @@ Open **http://127.0.0.1:8765**. On Windows, you can also double-click **`run.bat
 ### Try it before using your own data
 
 ```sh
-python -m mdfoam_droplet_viewer.demo demo-data
+mdfoam-droplet-viewer --demo
 ```
 
-1. Scan the full path to `demo-data` in the browser.
-2. Paste `demo-data/settings.json` into **All settings (JSON, SI)** and click **Apply JSON**.
-3. Click **Analyze**, select a case, and explore its results.
-
-The demo is generated from fictional droplets. For your own cases, inspect the available fields and choose explicit phase thresholds and zones. An optional water preset provides an example starting point.
+On Windows, you can also run `run.bat --demo`. The viewer analyzes two fictional droplets and opens their comparison plot. Select a sample to explore its time series or view a cross-section. Demo data and snapshots made during the demo session are temporary. To work with your own data and keep snapshots, launch the viewer without `--demo`.
 
 > **Local by default.** The browser server listens on `127.0.0.1`. Use `--port 8800` to change the port or `--no-browser` to start without opening a tab.
 
@@ -148,7 +144,8 @@ Inspect cases → Validate settings → Analyze → Fit your model → Export fi
 # Discover available operations, settings, quantities, and model schemas
 mdfoam-droplet schema
 
-# Analyze and save a dataset
+# Generate sample data for the CLI and save an analysis
+python -m mdfoam_droplet_viewer.demo demo-data
 mdfoam-droplet analyze demo-data --settings demo-data/settings.json --save demo
 
 # Register an example expression and fit it to a case
